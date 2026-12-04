@@ -1,22 +1,30 @@
 [
   {
-    "listing": "/index.html",
-    "items": []
+    "listing": "/posts/Generative modeling intro/index.html",
+    "items": [
+      "/posts/webtemplate/index.html"
+    ]
+  },
+  {
+    "listing": "/miscellaneous.html",
+    "items": [
+      "/posts/webtemplate/index.html"
+    ]
+  },
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/posts/webtemplate/index.html"
+    ]
   },
   {
     "listing": "/mathematics.html",
     "items": []
   },
   {
-    "listing": "/miscellaneous.html",
-    "items": []
-  },
-  {
-    "listing": "/posts/webtemplate/index.html",
-    "items": []
-  },
-  {
-    "listing": "/blog.html",
-    "items": []
+    "listing": "/index.html",
+    "items": [
+      "/posts/webtemplate/index.html"
+    ]
   }
 ]
