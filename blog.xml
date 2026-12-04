@@ -100,7 +100,7 @@ Figure&nbsp;1: Created by ChatGPT
 <p>As mentioned earlier, one of the main differences between generative models lies in how they represent or parameterize the probability distribution <img src="https://latex.codecogs.com/png.latex?P(X)">.</p>
 <p>Let’s look at some of the most important approaches.</p>
 <section id="autoregressive-models" class="level3">
-<h3 data-anchor-id="autoregressive-models">1. Autoregressive Models</h3>
+<h3 data-anchor-id="autoregressive-models">Autoregressive Models</h3>
 <p>The first approach uses the chain rule of probability to decompose a joint distribution into a product of conditional distributions:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0AP(X_1,%20X_2,%20%5Cldots,%20X_N)%0A&amp;=%20%5Cprod_%7Bi=1%7D%5E%7BN%7D%0AP(X_i%20%5Cmid%20X_1,%20%5Cldots,%20X_%7Bi-1%7D)%20%5C%5C%0A&amp;=%20P(X_1)%0AP(X_2%20%5Cmid%20X_1)%0AP(X_3%20%5Cmid%20X_1,%20X_2)%0A%5Ccdots%20%5C%5C%0A&amp;%5Cquad%20%5Ctimes%0AP(X_N%20%5Cmid%20X_1,%20%5Cldots,%20X_%7BN-1%7D).%0A%5Cend%7Baligned%7D%0A"></p>
 <p>This factorization is the foundation of <strong>autoregressive models</strong>.</p>
@@ -108,7 +108,7 @@ Figure&nbsp;1: Created by ChatGPT
 <p>For example, language models generate text one token at a time, conditioning each new token on the preceding context.</p>
 </section>
 <section id="variational-autoencoders-vaes" class="level3">
-<h3 data-anchor-id="variational-autoencoders-vaes">2. Variational Autoencoders (VAEs)</h3>
+<h3 data-anchor-id="variational-autoencoders-vaes">Variational Autoencoders (VAEs)</h3>
 <p>Another approach introduces a latent variable <img src="https://latex.codecogs.com/png.latex?Z">, which represents hidden or compressed information about the observed data <img src="https://latex.codecogs.com/png.latex?X">.</p>
 <p>Instead of modeling <img src="https://latex.codecogs.com/png.latex?P(X)"> directly, we introduce a joint distribution over the observed and latent variables:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0AP_%7B%5Ctheta%7D(X,Z)%0A=%0AP_%7B%5Ctheta%7D(X%20%5Cmid%20Z)P(Z)%0A"></p>
@@ -121,7 +121,7 @@ Figure&nbsp;1: Created by ChatGPT
 <p>We will explore this idea in more detail in a dedicated post!</p>
 </section>
 <section id="normalizing-flows" class="level3">
-<h3 data-anchor-id="normalizing-flows">3. Normalizing Flows</h3>
+<h3 data-anchor-id="normalizing-flows">Normalizing Flows</h3>
 <p>A third approach relies on invertible transformations.</p>
 <p>Suppose we start with a random variable <img src="https://latex.codecogs.com/png.latex?Z"> whose probability distribution is easy to evaluate and sample from. We then transform it through an invertible function:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0AX%20=%20f_%7B%5Ctheta%7D(Z)%0A"></p>
@@ -131,7 +131,7 @@ Figure&nbsp;1: Created by ChatGPT
 <p>This approach forms the foundation of <strong>Normalizing Flows</strong>.</p>
 </section>
 <section id="implicit-generative-models" class="level3">
-<h3 data-anchor-id="implicit-generative-models">4. Implicit Generative Models</h3>
+<h3 data-anchor-id="implicit-generative-models">Implicit Generative Models</h3>
 <p>So far, we have discussed approaches that allow us to explicitly evaluate the probability density (or likelihood) of the generated data.</p>
 <p>But is explicitly modeling the likelihood always necessary?</p>
 <p>Not necessarily!</p>
