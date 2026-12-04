@@ -107,7 +107,7 @@ Here:
 
 In a nutshell, our goal is to construct a model that learns a distribution as close as possible to the true data distribution.
 
-These three ingredients — a target distribution, a generative model, and a learning objective — form the foundation of generative modeling.
+These three ingredients a target distribution, a generative model, and a learning objective form the foundation of generative modeling.
 
 Interestingly, changing how we parameterize the distribution or how we define the learning objective can lead to entirely different families of generative models.
 
