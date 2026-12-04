@@ -5,6 +5,12 @@ description: "An introduction to the fundamental concepts, mathematical foundati
 date: 2026-12-04
 categories: [Generative models, Toturial]
 image: Generative_modeling_intro.png
+
+toc: true
+toc-depth: 3
+toc-title: "On this page"
+number-sections: false
+
 ---
 
 ## Introduction
@@ -117,7 +123,7 @@ As mentioned earlier, one of the main differences between generative models lies
 
 Let's look at some of the most important approaches.
 
-### 1. Autoregressive Models
+### Autoregressive Models
 
 The first approach uses the chain rule of probability to decompose a joint distribution into a product of conditional distributions:
 
@@ -141,7 +147,7 @@ The main idea is to generate data sequentially, predicting each new element base
 
 For example, language models generate text one token at a time, conditioning each new token on the preceding context.
 
-### 2. Variational Autoencoders (VAEs)
+### Variational Autoencoders (VAEs)
 
 Another approach introduces a latent variable $Z$, which represents hidden or compressed information about the observed data $X$.
 
@@ -175,7 +181,7 @@ The interesting part is that computing this marginal likelihood is generally int
 
 We will explore this idea in more detail in a dedicated post!
 
-### 3. Normalizing Flows
+### Normalizing Flows
 
 A third approach relies on invertible transformations.
 
@@ -204,7 +210,7 @@ The determinant term is the absolute value of the Jacobian determinant of the in
 
 This approach forms the foundation of **Normalizing Flows**.
 
-### 4. Implicit Generative Models
+### Implicit Generative Models
 
 So far, we have discussed approaches that allow us to explicitly evaluate the probability density (or likelihood) of the generated data.
 
