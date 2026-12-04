@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-12-04">
-<meta name="description" content="In this post you will get familiar with the elements and concepts of generative modeling.">
+<meta name="description" content="An introduction to the fundamental concepts, mathematical foundations, and different approaches to generative modeling.">
 
-<title>Generative modeling introduction – Aref Shahbakhsh</title>
+<title>An Introduction to Generative Modeling – Aref Shahbakhsh</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -83,16 +83,45 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" type="image/svg+xml" href="../../_assets/images/favicon.svg">
 <link rel="apple-touch-icon" href="../../_assets/images/apple-touch-icon.png">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="Generative modeling introduction – Aref Shahbakhsh">
-<meta property="og:description" content="In this post you will get familiar with the elements and concepts of generative modeling.">
+<meta property="og:title" content="An Introduction to Generative Modeling – Aref Shahbakhsh">
+<meta property="og:description" content="An introduction to the fundamental concepts, mathematical foundations, and different approaches to generative modeling.">
 <meta property="og:image" content="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/Generative_modeling_intro.png">
 <meta property="og:site_name" content="Aref Shahbakhsh">
 <meta property="og:image:height" content="941">
 <meta property="og:image:width" content="1672">
-<meta name="twitter:title" content="Generative modeling introduction – Aref Shahbakhsh">
-<meta name="twitter:description" content="In this post you will get familiar with the elements and concepts of generative modeling.">
+<meta name="twitter:title" content="An Introduction to Generative Modeling – Aref Shahbakhsh">
+<meta name="twitter:description" content="An introduction to the fundamental concepts, mathematical foundations, and different approaches to generative modeling.">
 <meta name="twitter:image" content="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/Generative_modeling_intro.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -328,16 +357,16 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Generative modeling introduction</h1>
+<h1 class="title">An Introduction to Generative Modeling</h1>
   <div class="quarto-categories">
     <div class="quarto-category">generative models</div>
-    <div class="quarto-category">toturial</div>
+    <div class="quarto-category">tutorial</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    In this post you will get familiar with the elements and concepts of generative modeling.
+    An introduction to the fundamental concepts, mathematical foundations, and different approaches to generative modeling.
   </div>
 </div>
 
@@ -362,8 +391,11 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="introduction" class="level2">
 <h2 data-anchor-id="introduction">Introduction</h2>
-<p>Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:</p>
+<p>Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt?</p>
+<p>For example, imagine giving a model an instruction like:</p>
+<blockquote class="blockquote">
 <p>“Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus.”</p>
+</blockquote>
 <p>And just like that, you get an image like the one below!</p>
 <div id="fig-architecture" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -375,6 +407,214 @@ Figure&nbsp;1: Created by ChatGPT
 </figcaption>
 </figure>
 </div>
+<p>It seems like magic, right? :) However, there is some beautiful mathematics behind what you have just witnessed!</p>
+<p>The fundamental idea behind generative modeling is that <strong>data can be described by probability distributions</strong>. This includes images, text, audio, and many other types of data.</p>
+<p>Let’s make this idea more intuitive.</p>
+<p>Imagine a box containing all possible cat images. Each image has an associated probability that describes how likely it is to appear. For example, perhaps the probability of randomly selecting an image of a black cat from this box is 0.01%.</p>
+<p>Of course, this is just an analogy, but it gives us a useful starting point.</p>
+<p>Now, imagine that we could learn the probability distribution governing all these images. Once we have learned this distribution, we can sample from it and generate entirely new cat images that we have never seen before!</p>
+<p>This is the fundamental idea behind generative modeling.</p>
+<p>Okay, let’s make things a little more mathematical!</p>
+</section>
+<section id="elements-of-generative-modeling" class="level2">
+<h2 data-anchor-id="elements-of-generative-modeling">Elements of Generative Modeling</h2>
+<p>As we discussed, we can associate a probability distribution with almost any type of data we are interested in generating.</p>
+<p>Let’s first define what a probability distribution means mathematically.</p>
+<p>Consider a random variable <span class="math inline">\(X\)</span>, which, in our example, represents a randomly selected cat image. We can describe its probability distribution using <span class="math inline">\(P(X)\)</span>.</p>
+<p>For a discrete random variable, a valid probability distribution must satisfy two fundamental properties:</p>
+<ol type="1">
+<li>Every possible outcome must have a non-negative probability.</li>
+<li>The sum of the probabilities of all possible outcomes must equal one.</li>
+</ol>
+<p>Mathematically:</p>
+<p><span class="math display">\[
+P(X=x) \geq 0, \qquad \forall x
+\]</span></p>
+<p><span class="math display">\[
+\sum_{x \in \mathcal{X}} P(X=x) = 1
+\]</span></p>
+<p>In other words, probabilities cannot be negative, and the total probability of all possible outcomes must be exactly one. We cannot assign a probability of -80%, can we? :)</p>
+<p>For continuous random variables, we instead work with a probability density function (PDF), which satisfies:</p>
+<p><span class="math display">\[
+p(x) \geq 0, \qquad \forall x
+\]</span></p>
+<p><span class="math display">\[
+\int_{\mathcal{X}} p(x)\,dx = 1
+\]</span></p>
+<p>Now, why do we care about learning this distribution?</p>
+<p>Because once we have learned the underlying distribution of our data, we can sample from it to generate new data.</p>
+<p>Here comes the main challenge: <strong>we do not know the true data distribution!</strong></p>
+<p>If we already knew the exact distribution of all possible cat images, we would not need to learn it in the first place, would we? :)</p>
+<p>Instead, we have access to a dataset containing a collection of cat images. We want to use these observations to learn the underlying distribution that generated them.</p>
+<p>Let’s introduce three fundamental ingredients of generative modeling:</p>
+<ol type="1">
+<li><strong>The true data distribution:</strong> An unknown probability distribution that describes how real-world data is generated.</li>
+<li><strong>A generative model:</strong> A model, often a neural network, that parameterizes an approximate distribution.</li>
+<li><strong>A learning objective:</strong> A mathematical criterion that allows us to measure and improve how well our model approximates the true distribution.</li>
+</ol>
+<p>We can express this objective mathematically as:</p>
+<p><span class="math display">\[
+\theta^* =
+\arg\min_{\theta}
+D\left(
+P_{\mathrm{data}}(X)
+\;\|\;
+P_{\theta}(X)
+\right)
+\]</span></p>
+<p>Here:</p>
+<ul>
+<li><span class="math inline">\(P_{\mathrm{data}}(X)\)</span> represents the unknown true data distribution.</li>
+<li><span class="math inline">\(P_{\theta}(X)\)</span> represents the distribution parameterized by our model, where <span class="math inline">\(\theta\)</span> denotes its learnable parameters.</li>
+<li><span class="math inline">\(D(\cdot \| \cdot)\)</span> represents a divergence or distance-like measure that quantifies the difference between two distributions.</li>
+<li><span class="math inline">\(\theta^*\)</span> represents the optimal model parameters.</li>
+</ul>
+<p>In a nutshell, our goal is to construct a model that learns a distribution as close as possible to the true data distribution.</p>
+<p>These three ingredients — a target distribution, a generative model, and a learning objective — form the foundation of generative modeling.</p>
+<p>Interestingly, changing how we parameterize the distribution or how we define the learning objective can lead to entirely different families of generative models.</p>
+</section>
+<section id="different-ways-to-model-px" class="level2">
+<h2 data-anchor-id="different-ways-to-model-px">Different Ways to Model <span class="math inline">\(P(X)\)</span></h2>
+<p>As mentioned earlier, one of the main differences between generative models lies in how they represent or parameterize the probability distribution <span class="math inline">\(P(X)\)</span>.</p>
+<p>Let’s look at some of the most important approaches.</p>
+<section id="autoregressive-models" class="level3">
+<h3 data-anchor-id="autoregressive-models">1. Autoregressive Models</h3>
+<p>The first approach uses the chain rule of probability to decompose a joint distribution into a product of conditional distributions:</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(X_1, X_2, \ldots, X_N)
+&amp;= \prod_{i=1}^{N}
+P(X_i \mid X_1, \ldots, X_{i-1}) \\
+&amp;= P(X_1)
+P(X_2 \mid X_1)
+P(X_3 \mid X_1, X_2)
+\cdots \\
+&amp;\quad \times
+P(X_N \mid X_1, \ldots, X_{N-1}).
+\end{aligned}
+\]</span></p>
+<p>This factorization is the foundation of <strong>autoregressive models</strong>.</p>
+<p>The main idea is to generate data sequentially, predicting each new element based on the elements generated previously.</p>
+<p>For example, language models generate text one token at a time, conditioning each new token on the preceding context.</p>
+</section>
+<section id="variational-autoencoders-vaes" class="level3">
+<h3 data-anchor-id="variational-autoencoders-vaes">2. Variational Autoencoders (VAEs)</h3>
+<p>Another approach introduces a latent variable <span class="math inline">\(Z\)</span>, which represents hidden or compressed information about the observed data <span class="math inline">\(X\)</span>.</p>
+<p>Instead of modeling <span class="math inline">\(P(X)\)</span> directly, we introduce a joint distribution over the observed and latent variables:</p>
+<p><span class="math display">\[
+P_{\theta}(X,Z)
+=
+P_{\theta}(X \mid Z)P(Z)
+\]</span></p>
+<p>To obtain the distribution of the observed data, we marginalize over the latent variable:</p>
+<p><span class="math display">\[
+P_{\theta}(X)
+=
+\int P_{\theta}(X \mid Z)P(Z)\,dZ
+\]</span></p>
+<p>For discrete latent variables, the integral is replaced by a summation:</p>
+<p><span class="math display">\[
+P_{\theta}(X)
+=
+\sum_Z P_{\theta}(X \mid Z)P(Z)
+\]</span></p>
+<p>This is the fundamental probabilistic formulation behind <strong>latent-variable generative models</strong>, including Variational Autoencoders (VAEs).</p>
+<p>The interesting part is that computing this marginal likelihood is generally intractable, which motivates the variational inference framework used in VAEs.</p>
+<p>We will explore this idea in more detail in a dedicated post!</p>
+</section>
+<section id="normalizing-flows" class="level3">
+<h3 data-anchor-id="normalizing-flows">3. Normalizing Flows</h3>
+<p>A third approach relies on invertible transformations.</p>
+<p>Suppose we start with a random variable <span class="math inline">\(Z\)</span> whose probability distribution is easy to evaluate and sample from. We then transform it through an invertible function:</p>
+<p><span class="math display">\[
+X = f_{\theta}(Z)
+\]</span></p>
+<p>Using the change-of-variables formula, we can express the probability density of <span class="math inline">\(X\)</span> as:</p>
+<p><span class="math display">\[
+p_X(x)
+=
+p_Z\left(f_{\theta}^{-1}(x)\right)
+\left|
+\det
+\left(
+\frac{\partial f_{\theta}^{-1}(x)}
+{\partial x}
+\right)
+\right|
+\]</span></p>
+<p>The determinant term is the absolute value of the Jacobian determinant of the inverse transformation. It accounts for how the transformation changes the volume of the probability space.</p>
+<p>This approach forms the foundation of <strong>Normalizing Flows</strong>.</p>
+</section>
+<section id="implicit-generative-models" class="level3">
+<h3 data-anchor-id="implicit-generative-models">4. Implicit Generative Models</h3>
+<p>So far, we have discussed approaches that allow us to explicitly evaluate the probability density (or likelihood) of the generated data.</p>
+<p>But is explicitly modeling the likelihood always necessary?</p>
+<p>Not necessarily!</p>
+<p>Some generative models learn to generate realistic samples without providing an explicit, tractable probability density function.</p>
+<p>A famous example is the <strong>Generative Adversarial Network (GAN)</strong>.</p>
+<p>GANs use two neural networks:</p>
+<ul>
+<li>A generator that attempts to produce realistic samples.</li>
+<li>A discriminator that attempts to distinguish generated samples from real ones.</li>
+</ul>
+<p>Through an adversarial training process, the generator learns to produce samples that resemble the real data distribution.</p>
+<p>These approaches are often called <strong>implicit generative models</strong> or likelihood-free models because they do not require explicit likelihood evaluation.</p>
+</section>
+</section>
+<section id="measuring-the-difference-between-distributions" class="level2">
+<h2 data-anchor-id="measuring-the-difference-between-distributions">Measuring the Difference Between Distributions</h2>
+<p>Now that we have discussed different ways to represent probability distributions, there is one important question left:</p>
+<p><strong>How do we measure how close our learned distribution is to the true data distribution?</strong></p>
+<p>As we mentioned earlier, we need a learning objective to compare these two distributions.</p>
+<p>There are several divergence measures used in generative modeling. For now, let’s focus on one of the most fundamental ones: the <strong>Kullback–Leibler (KL) divergence</strong>.</p>
+<p>For two discrete probability distributions <span class="math inline">\(P(X)\)</span> and <span class="math inline">\(Q(X)\)</span>, the KL divergence is defined as:</p>
+<p><span class="math display">\[
+D_{\mathrm{KL}}(P \| Q)
+=
+\sum_{x \in \mathcal{X}}
+P(x)
+\log\frac{P(x)}{Q(x)}
+\]</span></p>
+<p>For continuous probability distributions, we use the integral form:</p>
+<p><span class="math display">\[
+D_{\mathrm{KL}}(P \| Q)
+=
+\int_{\mathcal{X}}
+p(x)
+\log\frac{p(x)}{q(x)}
+\,dx
+\]</span></p>
+<p>We can also express it using expectation notation:</p>
+<p><span class="math display">\[
+D_{\mathrm{KL}}(P \| Q)
+=
+\mathbb{E}_{X \sim P}
+\left[
+\log\frac{p(X)}{q(X)}
+\right]
+\]</span></p>
+<p>Intuitively, KL divergence measures how much information is lost when we use <span class="math inline">\(Q\)</span> to approximate <span class="math inline">\(P\)</span>.</p>
+<p>In our generative modeling setting, we can think of:</p>
+<ul>
+<li><span class="math inline">\(P\)</span> as the true data distribution.</li>
+<li><span class="math inline">\(Q\)</span> as the distribution learned by our generative model.</li>
+</ul>
+<p>Therefore, minimizing the KL divergence between these distributions is one possible way to train a generative model.</p>
+<p>There are, however, some important theoretical properties of KL divergence that we will discuss later. For now, the important thing is to understand its role as a tool for comparing probability distributions.</p>
+</section>
+<section id="whats-next" class="level2">
+<h2 data-anchor-id="whats-next">What’s Next?</h2>
+<p>We have introduced the fundamental idea behind generative modeling, explored several ways of representing probability distributions, and discussed one of the most important divergence measures used to compare them.</p>
+<p>In the upcoming posts, we will dive deeper into the mathematical foundations and explore different generative modeling approaches, including:</p>
+<ul>
+<li>Autoregressive Models</li>
+<li>Variational Autoencoders (VAEs)</li>
+<li>Normalizing Flows</li>
+<li>Generative Adversarial Networks (GANs)</li>
+<li>Diffusion Models</li>
+</ul>
+<p>And eventually, we will see how all these ideas connect to modern generative AI!</p>
+<p>Stay tuned! :)</p>
 
 
 </section>
