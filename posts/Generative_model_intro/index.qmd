@@ -1,31 +1,295 @@
+
 ---
-# ============================ HOW TO USE THIS TEMPLATE ============================
-# 1. Copy this whole folder to  posts/my-new-post/   (the folder name becomes the URL)
-# 2. Edit the front matter below and replace the content with your own.
-# 3. Put images/data/code files in the SAME folder and refer to them by file name.
-# 4. Preview with  `quarto preview`, then commit and push. The post appears
-#    on the Blog page and the Home page automatically.
-# ==================================================================================
-title: "Generative modeling introduction"
-description: "In this post you will get familiar with the elements and concepts of generative modeling."
+title: "An Introduction to Generative Modeling"
+description: "An introduction to the fundamental concepts, mathematical foundations, and different approaches to generative modeling."
 date: 2026-12-04
-# date-modified: 2026-02-01   # optional: shows when you last updated the post
-categories: [generative models, toturial]
-image: Generative_modeling_intro.png        # optional thumbnail shown in the blog list
-# draft: true                 # uncomment to hide the post until it is ready
-# bibliography: references.bib  # optional: enables citations like [@kingma2013]
+categories: [generative models, tutorial]
+image: Generative_modeling_intro.png
 ---
 
 ## Introduction
-Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:
 
-"Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus."
+Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt?
+
+For example, imagine giving a model an instruction like:
+
+> "Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus."
 
 And just like that, you get an image like the one below!
 
 ![Created by ChatGPT](prompt-image.png){#fig-architecture width=50%}
 
+It seems like magic, right? :) However, there is some beautiful mathematics behind what you have just witnessed!
 
+The fundamental idea behind generative modeling is that **data can be described by probability distributions**. This includes images, text, audio, and many other types of data.
 
+Let's make this idea more intuitive.
 
+Imagine a box containing all possible cat images. Each image has an associated probability that describes how likely it is to appear. For example, perhaps the probability of randomly selecting an image of a black cat from this box is 0.01%.
 
+Of course, this is just an analogy, but it gives us a useful starting point.
+
+Now, imagine that we could learn the probability distribution governing all these images. Once we have learned this distribution, we can sample from it and generate entirely new cat images that we have never seen before!
+
+This is the fundamental idea behind generative modeling.
+
+Okay, let's make things a little more mathematical!
+
+## Elements of Generative Modeling
+
+As we discussed, we can associate a probability distribution with almost any type of data we are interested in generating.
+
+Let's first define what a probability distribution means mathematically.
+
+Consider a random variable $X$, which, in our example, represents a randomly selected cat image. We can describe its probability distribution using $P(X)$.
+
+For a discrete random variable, a valid probability distribution must satisfy two fundamental properties:
+
+1. Every possible outcome must have a non-negative probability.
+2. The sum of the probabilities of all possible outcomes must equal one.
+
+Mathematically:
+
+$$
+P(X=x) \geq 0, \qquad \forall x
+$$
+
+$$
+\sum_{x \in \mathcal{X}} P(X=x) = 1
+$$
+
+In other words, probabilities cannot be negative, and the total probability of all possible outcomes must be exactly one. We cannot assign a probability of -80%, can we? :)
+
+For continuous random variables, we instead work with a probability density function (PDF), which satisfies:
+
+$$
+p(x) \geq 0, \qquad \forall x
+$$
+
+$$
+\int_{\mathcal{X}} p(x)\,dx = 1
+$$
+
+Now, why do we care about learning this distribution?
+
+Because once we have learned the underlying distribution of our data, we can sample from it to generate new data.
+
+Here comes the main challenge: **we do not know the true data distribution!**
+
+If we already knew the exact distribution of all possible cat images, we would not need to learn it in the first place, would we? :)
+
+Instead, we have access to a dataset containing a collection of cat images. We want to use these observations to learn the underlying distribution that generated them.
+
+Let's introduce three fundamental ingredients of generative modeling:
+
+1. **The true data distribution:** An unknown probability distribution that describes how real-world data is generated.
+2. **A generative model:** A model, often a neural network, that parameterizes an approximate distribution.
+3. **A learning objective:** A mathematical criterion that allows us to measure and improve how well our model approximates the true distribution.
+
+We can express this objective mathematically as:
+
+$$
+\theta^* =
+\arg\min_{\theta}
+D\left(
+P_{\mathrm{data}}(X)
+\;\|\;
+P_{\theta}(X)
+\right)
+$$
+
+Here:
+
+- $P_{\mathrm{data}}(X)$ represents the unknown true data distribution.
+- $P_{\theta}(X)$ represents the distribution parameterized by our model, where $\theta$ denotes its learnable parameters.
+- $D(\cdot \| \cdot)$ represents a divergence or distance-like measure that quantifies the difference between two distributions.
+- $\theta^*$ represents the optimal model parameters.
+
+In a nutshell, our goal is to construct a model that learns a distribution as close as possible to the true data distribution.
+
+These three ingredients — a target distribution, a generative model, and a learning objective — form the foundation of generative modeling.
+
+Interestingly, changing how we parameterize the distribution or how we define the learning objective can lead to entirely different families of generative models.
+
+## Different Ways to Model $P(X)$
+
+As mentioned earlier, one of the main differences between generative models lies in how they represent or parameterize the probability distribution $P(X)$.
+
+Let's look at some of the most important approaches.
+
+### 1. Autoregressive Models
+
+The first approach uses the chain rule of probability to decompose a joint distribution into a product of conditional distributions:
+
+$$
+\begin{aligned}
+P(X_1, X_2, \ldots, X_N)
+&= \prod_{i=1}^{N}
+P(X_i \mid X_1, \ldots, X_{i-1}) \\
+&= P(X_1)
+P(X_2 \mid X_1)
+P(X_3 \mid X_1, X_2)
+\cdots \\
+&\quad \times
+P(X_N \mid X_1, \ldots, X_{N-1}).
+\end{aligned}
+$$
+
+This factorization is the foundation of **autoregressive models**.
+
+The main idea is to generate data sequentially, predicting each new element based on the elements generated previously.
+
+For example, language models generate text one token at a time, conditioning each new token on the preceding context.
+
+### 2. Variational Autoencoders (VAEs)
+
+Another approach introduces a latent variable $Z$, which represents hidden or compressed information about the observed data $X$.
+
+Instead of modeling $P(X)$ directly, we introduce a joint distribution over the observed and latent variables:
+
+$$
+P_{\theta}(X,Z)
+=
+P_{\theta}(X \mid Z)P(Z)
+$$
+
+To obtain the distribution of the observed data, we marginalize over the latent variable:
+
+$$
+P_{\theta}(X)
+=
+\int P_{\theta}(X \mid Z)P(Z)\,dZ
+$$
+
+For discrete latent variables, the integral is replaced by a summation:
+
+$$
+P_{\theta}(X)
+=
+\sum_Z P_{\theta}(X \mid Z)P(Z)
+$$
+
+This is the fundamental probabilistic formulation behind **latent-variable generative models**, including Variational Autoencoders (VAEs).
+
+The interesting part is that computing this marginal likelihood is generally intractable, which motivates the variational inference framework used in VAEs.
+
+We will explore this idea in more detail in a dedicated post!
+
+### 3. Normalizing Flows
+
+A third approach relies on invertible transformations.
+
+Suppose we start with a random variable $Z$ whose probability distribution is easy to evaluate and sample from. We then transform it through an invertible function:
+
+$$
+X = f_{\theta}(Z)
+$$
+
+Using the change-of-variables formula, we can express the probability density of $X$ as:
+
+$$
+p_X(x)
+=
+p_Z\left(f_{\theta}^{-1}(x)\right)
+\left|
+\det
+\left(
+\frac{\partial f_{\theta}^{-1}(x)}
+{\partial x}
+\right)
+\right|
+$$
+
+The determinant term is the absolute value of the Jacobian determinant of the inverse transformation. It accounts for how the transformation changes the volume of the probability space.
+
+This approach forms the foundation of **Normalizing Flows**.
+
+### 4. Implicit Generative Models
+
+So far, we have discussed approaches that allow us to explicitly evaluate the probability density (or likelihood) of the generated data.
+
+But is explicitly modeling the likelihood always necessary?
+
+Not necessarily!
+
+Some generative models learn to generate realistic samples without providing an explicit, tractable probability density function.
+
+A famous example is the **Generative Adversarial Network (GAN)**.
+
+GANs use two neural networks:
+
+- A generator that attempts to produce realistic samples.
+- A discriminator that attempts to distinguish generated samples from real ones.
+
+Through an adversarial training process, the generator learns to produce samples that resemble the real data distribution.
+
+These approaches are often called **implicit generative models** or likelihood-free models because they do not require explicit likelihood evaluation.
+
+## Measuring the Difference Between Distributions
+
+Now that we have discussed different ways to represent probability distributions, there is one important question left:
+
+**How do we measure how close our learned distribution is to the true data distribution?**
+
+As we mentioned earlier, we need a learning objective to compare these two distributions.
+
+There are several divergence measures used in generative modeling. For now, let's focus on one of the most fundamental ones: the **Kullback–Leibler (KL) divergence**.
+
+For two discrete probability distributions $P(X)$ and $Q(X)$, the KL divergence is defined as:
+
+$$
+D_{\mathrm{KL}}(P \| Q)
+=
+\sum_{x \in \mathcal{X}}
+P(x)
+\log\frac{P(x)}{Q(x)}
+$$
+
+For continuous probability distributions, we use the integral form:
+
+$$
+D_{\mathrm{KL}}(P \| Q)
+=
+\int_{\mathcal{X}}
+p(x)
+\log\frac{p(x)}{q(x)}
+\,dx
+$$
+
+We can also express it using expectation notation:
+
+$$
+D_{\mathrm{KL}}(P \| Q)
+=
+\mathbb{E}_{X \sim P}
+\left[
+\log\frac{p(X)}{q(X)}
+\right]
+$$
+
+Intuitively, KL divergence measures how much information is lost when we use $Q$ to approximate $P$.
+
+In our generative modeling setting, we can think of:
+
+- $P$ as the true data distribution.
+- $Q$ as the distribution learned by our generative model.
+
+Therefore, minimizing the KL divergence between these distributions is one possible way to train a generative model.
+
+There are, however, some important theoretical properties of KL divergence that we will discuss later. For now, the important thing is to understand its role as a tool for comparing probability distributions.
+
+## What's Next?
+
+We have introduced the fundamental idea behind generative modeling, explored several ways of representing probability distributions, and discussed one of the most important divergence measures used to compare them.
+
+In the upcoming posts, we will dive deeper into the mathematical foundations and explore different generative modeling approaches, including:
+
+- Autoregressive Models
+- Variational Autoencoders (VAEs)
+- Normalizing Flows
+- Generative Adversarial Networks (GANs)
+- Diffusion Models
+
+And eventually, we will see how all these ideas connect to modern generative AI!
+
+Stay tuned! :)
