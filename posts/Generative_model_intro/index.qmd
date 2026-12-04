@@ -1,0 +1,21 @@
+---
+# ============================ HOW TO USE THIS TEMPLATE ============================
+# 1. Copy this whole folder to  posts/my-new-post/   (the folder name becomes the URL)
+# 2. Edit the front matter below and replace the content with your own.
+# 3. Put images/data/code files in the SAME folder and refer to them by file name.
+# 4. Preview with  `quarto preview`, then commit and push. The post appears
+#    on the Blog page and the Home page automatically.
+# ==================================================================================
+title: "Generative modeling introduction"
+description: "In this post you will get fimilar with basics of Generative modeling hope you find it enjoyable!"
+date: 2026-01-01
+# date-modified: 2026-02-01   # optional: shows when you last updated the post
+categories: [generative models, tutorial]
+# image: thumbnail.png        # optional thumbnail shown in the blog list
+# draft: true                 # uncomment to hide the post until it is ready
+# bibliography: references.bib  # optional: enables citations like [@kingma2013]
+---
+
+## Introduction
+
+

@@ -12,7 +12,7 @@ date: 2026-01-01
 # date-modified: 2026-02-01   # optional: shows when you last updated the post
 categories: [generative models, tutorial]
 # image: thumbnail.png        # optional thumbnail shown in the blog list
-# draft: true                 # uncomment to hide the post until it is ready
+draft: true                 # uncomment to hide the post until it is ready
 # bibliography: references.bib  # optional: enables citations like [@kingma2013]
 ---
 

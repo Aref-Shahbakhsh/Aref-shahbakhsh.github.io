@@ -41,14 +41,12 @@
   },
   {
     "listing": "/miscellaneous.html",
-    "items": [
-      "/posts/webtemplate/index.html"
-    ]
+    "items": []
   },
   {
     "listing": "/blog.html",
     "items": [
-      "/posts/webtemplate/index.html"
+      "/posts/Generative_model_intro/index.html"
     ]
   },
   {
@@ -113,6 +111,12 @@
   },
   {
     "listing": "/index.html",
+    "items": [
+      "/posts/Generative_model_intro/index.html"
+    ]
+  },
+  {
+    "listing": "/posts/Generative modeling intro/index.html",
     "items": [
       "/posts/webtemplate/index.html"
     ]

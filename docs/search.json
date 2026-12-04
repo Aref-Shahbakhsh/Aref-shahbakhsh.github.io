@@ -305,7 +305,7 @@
     "href": "miscellaneous.html",
     "title": "Miscellaneous",
     "section": "",
-    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nMy Post Title\n\n\n\ngenerative models\n\ntutorial\n\n\n\nOne or two sentences shown in the blog list.\n\n\n\n\n\nJanuary 1, 2026\n\n2 min\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\nNo matching items\n Back to top"
   },
   {
     "objectID": "research/dpsgld/index.html",
@@ -959,78 +959,78 @@
     "text": "Related paper\n\nGeneralized EXTRA Stochastic Gradient Langevin Dynamics · arXiv:2412.01993"
   },
   {
-    "objectID": "posts/webtemplate/index.html",
-    "href": "posts/webtemplate/index.html",
+    "objectID": "posts/Generative_model_intro/index.html",
+    "href": "posts/Generative_model_intro/index.html",
     "title": "My Post Title",
     "section": "",
     "text": "Normal text, bold, italic, inline code, and a link. Use ## for sections and ### for sub-sections; the table of contents on the right is built from them.\n\nBullet lists\nWork as usual\n\n\nNumbered lists\nToo\n\nA footnote goes here.1"
   },
   {
-    "objectID": "posts/webtemplate/index.html#text-and-structure",
-    "href": "posts/webtemplate/index.html#text-and-structure",
+    "objectID": "posts/Generative_model_intro/index.html#text-and-structure",
+    "href": "posts/Generative_model_intro/index.html#text-and-structure",
     "title": "My Post Title",
     "section": "",
     "text": "Normal text, bold, italic, inline code, and a link. Use ## for sections and ### for sub-sections; the table of contents on the right is built from them.\n\nBullet lists\nWork as usual\n\n\nNumbered lists\nToo\n\nA footnote goes here.1"
   },
   {
-    "objectID": "posts/webtemplate/index.html#math",
-    "href": "posts/webtemplate/index.html#math",
+    "objectID": "posts/Generative_model_intro/index.html#math",
+    "href": "posts/Generative_model_intro/index.html#math",
     "title": "My Post Title",
     "section": "2. Math",
     "text": "2. Math\nInline math like \\(p(x \\mid z)\\), and numbered display equations you can refer to later:\n\\[\n\\mathcal{L}(x) = \\mathbb{E}_{q(z \\mid x)}\\big[\\log p(x \\mid z)\\big] - \\mathrm{KL}\\big(q(z \\mid x) \\,\\|\\, p(z)\\big)\n\\tag{1}\\]\nAs shown in Equation 1, the objective has a reconstruction term and a regularization term."
   },
   {
-    "objectID": "posts/webtemplate/index.html#code-you-only-show",
-    "href": "posts/webtemplate/index.html#code-you-only-show",
+    "objectID": "posts/Generative_model_intro/index.html#code-you-only-show",
+    "href": "posts/Generative_model_intro/index.html#code-you-only-show",
     "title": "My Post Title",
     "section": "3. Code you only show",
     "text": "3. Code you only show\nPlain code blocks are displayed but never run:\nimport torch\n\nx = torch.randn(4, 8)\nprint(x.shape)\nGive a block a file name, line numbers, or make it collapsible:\n\n\nmodel.py\n\nclass Encoder(torch.nn.Module):\n    def __init__(self, d_in, d_z):\n        super().__init__()\n        self.net = torch.nn.Linear(d_in, 2 * d_z)"
   },
   {
-    "objectID": "posts/webtemplate/index.html#code-that-runs-while-the-site-is-built",
-    "href": "posts/webtemplate/index.html#code-that-runs-while-the-site-is-built",
+    "objectID": "posts/Generative_model_intro/index.html#code-that-runs-while-the-site-is-built",
+    "href": "posts/Generative_model_intro/index.html#code-that-runs-while-the-site-is-built",
     "title": "My Post Title",
     "section": "4. Code that runs while the site is built",
     "text": "4. Code that runs while the site is built\nYou can refer to it with ?@fig-gaussian. Useful cell options (put them at the top of a cell, each starting with #|):\n\n\n\n\n\n\n\nOption\nEffect\n\n\n\n\necho: false\nhide the code, show only the output\n\n\neval: false\nshow the code but do not run it (use this for heavy training code)\n\n\ncode-fold: true\ncode is collapsed behind a “Code” button\n\n\noutput: false\nrun the code but hide the output"
   },
   {
-    "objectID": "posts/webtemplate/index.html#images",
-    "href": "posts/webtemplate/index.html#images",
+    "objectID": "posts/Generative_model_intro/index.html#images",
+    "href": "posts/Generative_model_intro/index.html#images",
     "title": "My Post Title",
     "section": "5. Images",
     "text": "5. Images\nPut figure.png next to this file, then:\n![Caption of the figure](figure.png){#fig-architecture width=80%}\nand refer to it with @fig-architecture."
   },
   {
-    "objectID": "posts/webtemplate/index.html#diagrams",
-    "href": "posts/webtemplate/index.html#diagrams",
+    "objectID": "posts/Generative_model_intro/index.html#diagrams",
+    "href": "posts/Generative_model_intro/index.html#diagrams",
     "title": "My Post Title",
     "section": "6. Diagrams",
     "text": "6. Diagrams\nDiagrams written in text, with no image file needed:\n\n\n\n\n\nflowchart LR\n  X[Data x] --&gt; E[Encoder q&#40;z|x&#41;]\n  E --&gt; Z((Latent z))\n  Z --&gt; D[Decoder p&#40;x|z&#41;]\n  D --&gt; Xh[Reconstruction]"
   },
   {
-    "objectID": "posts/webtemplate/index.html#callouts-tabs-and-hidden-answers",
-    "href": "posts/webtemplate/index.html#callouts-tabs-and-hidden-answers",
+    "objectID": "posts/Generative_model_intro/index.html#callouts-tabs-and-hidden-answers",
+    "href": "posts/Generative_model_intro/index.html#callouts-tabs-and-hidden-answers",
     "title": "My Post Title",
     "section": "7. Callouts, tabs, and hidden answers",
     "text": "7. Callouts, tabs, and hidden answers\n\n\n\n\n\n\nNote\n\n\n\nUse note for extra information.\n\n\n\n\n\n\n\n\nTip\n\n\n\nUse tip for helpful advice.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nUse warning for common mistakes.\n\n\n\n\n\n\n\n\nImportantExercise: derive the KL term\n\n\n\n\n\nCallouts with collapse=\"true\" start closed. They are good for exercises and solutions.\n\n\n\nTabs for showing alternatives, such as the same code in two libraries:\n\nPyTorchNumPy\n\n\ny = torch.relu(x)\n\n\ny = np.maximum(x, 0)"
   },
   {
-    "objectID": "posts/webtemplate/index.html#videos-links-and-citations",
-    "href": "posts/webtemplate/index.html#videos-links-and-citations",
+    "objectID": "posts/Generative_model_intro/index.html#videos-links-and-citations",
+    "href": "posts/Generative_model_intro/index.html#videos-links-and-citations",
     "title": "My Post Title",
     "section": "8. Videos, links, and citations",
     "text": "8. Videos, links, and citations\n\nIf you set bibliography: references.bib in the front matter and add the BibTeX entry to that file, write [@kingma2013] in the text and a reference list is added automatically."
   },
   {
-    "objectID": "posts/webtemplate/index.html#summary",
-    "href": "posts/webtemplate/index.html#summary",
+    "objectID": "posts/Generative_model_intro/index.html#summary",
+    "href": "posts/Generative_model_intro/index.html#summary",
     "title": "My Post Title",
     "section": "Summary",
     "text": "Summary\nEnd educational posts with a few bullet points that recap the key ideas, and a short list of further reading."
   },
   {
-    "objectID": "posts/webtemplate/index.html#footnotes",
-    "href": "posts/webtemplate/index.html#footnotes",
+    "objectID": "posts/Generative_model_intro/index.html#footnotes",
+    "href": "posts/Generative_model_intro/index.html#footnotes",
     "title": "My Post Title",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nFootnotes appear at the bottom of the page.↩︎"
