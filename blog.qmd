@@ -9,7 +9,7 @@ listing:
   type: default
   sort: "date desc"
   categories: true
-  fields: [title, date, description, categories]
+  fields: [image, title, date, description, categories]
   sort-ui: false
   filter-ui: false
   feed: true

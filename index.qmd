@@ -6,7 +6,7 @@ listing:
   type: default
   sort: "date desc"
   max-items: 3
-  fields: [title, date, description, categories]
+  fields: [image, title, date, description, categories]
   sort-ui: false
   filter-ui: false
 ---
