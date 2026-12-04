@@ -1,20 +1,14 @@
 [
   {
-    "listing": "/posts/Generative modeling intro/index.html",
-    "items": [
-      "/posts/webtemplate/index.html"
-    ]
-  },
-  {
-    "listing": "/miscellaneous.html",
-    "items": [
-      "/posts/webtemplate/index.html"
-    ]
-  },
-  {
     "listing": "/blog.html",
     "items": [
-      "/posts/webtemplate/index.html"
+      "/posts/Generative_model_intro/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/posts/Generative_model_intro/index.html"
     ]
   },
   {
@@ -22,9 +16,7 @@
     "items": []
   },
   {
-    "listing": "/index.html",
-    "items": [
-      "/posts/webtemplate/index.html"
-    ]
+    "listing": "/miscellaneous.html",
+    "items": []
   }
 ]
