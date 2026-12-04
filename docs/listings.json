@@ -41,7 +41,9 @@
   },
   {
     "listing": "/miscellaneous.html",
-    "items": []
+    "items": [
+      "/posts/webtemplate/index.html"
+    ]
   },
   {
     "listing": "/blog.html",
@@ -111,6 +113,8 @@
   },
   {
     "listing": "/index.html",
-    "items": []
+    "items": [
+      "/posts/webtemplate/index.html"
+    ]
   }
 ]

@@ -1,22 +1,141 @@
 ---
-title: "Make your personal website, portfolio, and blog using Quarto"
-date: "2024-08-15"
-author: Rafiq Islam
-categories: [Technology, News]
-citation: true
-draft: true
-search: true
-lightbox: true
-listing: 
-    contents: "../*/index.qmd"
-    max-items: 3
-    type: grid
-    categories: false
-    date-format: full
-    fields: [image, date, title, author, reading-time]  
----  
+# ============================ HOW TO USE THIS TEMPLATE ============================
+# 1. Copy this whole folder to  posts/my-new-post/   (the folder name becomes the URL)
+# 2. Edit the front matter below and replace the content with your own.
+# 3. Put images/data/code files in the SAME folder and refer to them by file name.
+# 4. Preview with  `quarto preview`, then commit and push. The post appears
+#    on the Blog page and the Home page automatically.
+# ==================================================================================
+title: "My Post Title"
+description: "One or two sentences shown in the blog list."
+date: 2026-01-01
+# date-modified: 2026-02-01   # optional: shows when you last updated the post
+categories: [generative models, tutorial]
+# image: thumbnail.png        # optional thumbnail shown in the blog list
+# draft: true                 # uncomment to hide the post until it is ready
+# bibliography: references.bib  # optional: enables citations like [@kingma2013]
+---
 
-Do you like my website and blog? Let's make one for you from scratch.  
+## 1. Text and structure
+
+Normal text, **bold**, *italic*, `inline code`, and a [link](https://quarto.org/).
+Use `##` for sections and `###` for sub-sections; the table of contents on the right is built from them.
+
+- Bullet lists
+- Work as usual
+
+1. Numbered lists
+2. Too
+
+A footnote goes here.[^1]
+
+[^1]: Footnotes appear at the bottom of the page.
+
+## 2. Math
+
+Inline math like $p(x \mid z)$, and numbered display equations you can refer to later:
+
+$$
+\mathcal{L}(x) = \mathbb{E}_{q(z \mid x)}\big[\log p(x \mid z)\big] - \mathrm{KL}\big(q(z \mid x) \,\|\, p(z)\big)
+$$ {#eq-elbo}
+
+As shown in @eq-elbo, the objective has a reconstruction term and a regularization term.
+
+## 3. Code you only show
+
+Plain code blocks are displayed but never run:
+
+```python
+import torch
+
+x = torch.randn(4, 8)
+print(x.shape)
+```
+
+Give a block a file name, line numbers, or make it collapsible:
+
+```{.python filename="model.py" code-line-numbers="true"}
+class Encoder(torch.nn.Module):
+    def __init__(self, d_in, d_z):
+        super().__init__()
+        self.net = torch.nn.Linear(d_in, 2 * d_z)
+```
+
+## 4. Code that runs while the site is built
 
 
-**You may also like**  
+
+You can refer to it with @fig-gaussian. Useful cell options (put them at the top of a cell, each starting with `#|`):
+
+| Option | Effect |
+|---|---|
+| `echo: false` | hide the code, show only the output |
+| `eval: false` | show the code but do not run it (use this for heavy training code) |
+| `code-fold: true` | code is collapsed behind a "Code" button |
+| `output: false` | run the code but hide the output |
+
+## 5. Images
+
+Put `figure.png` next to this file, then:
+
+```markdown
+![Caption of the figure](figure.png){#fig-architecture width=80%}
+```
+
+and refer to it with `@fig-architecture`.
+
+## 6. Diagrams
+
+Diagrams written in text, with no image file needed:
+
+```{mermaid}
+flowchart LR
+  X[Data x] --> E[Encoder q&#40;z|x&#41;]
+  E --> Z((Latent z))
+  Z --> D[Decoder p&#40;x|z&#41;]
+  D --> Xh[Reconstruction]
+```
+
+## 7. Callouts, tabs, and hidden answers
+
+::: {.callout-note}
+Use **note** for extra information.
+:::
+
+::: {.callout-tip}
+Use **tip** for helpful advice.
+:::
+
+::: {.callout-warning}
+Use **warning** for common mistakes.
+:::
+
+::: {.callout-important collapse="true"}
+## Exercise: derive the KL term
+Callouts with `collapse="true"` start closed. They are good for exercises and solutions.
+:::
+
+Tabs for showing alternatives, such as the same code in two libraries:
+
+::: {.panel-tabset}
+## PyTorch
+```python
+y = torch.relu(x)
+```
+## NumPy
+```python
+y = np.maximum(x, 0)
+```
+:::
+
+## 8. Videos, links, and citations
+
+```markdown
+{{< video https://www.youtube.com/watch?v=VIDEO_ID >}}
+```
+
+If you set `bibliography: references.bib` in the front matter and add the BibTeX entry to that file, write `[@kingma2013]` in the text and a reference list is added automatically.
+
+## Summary
+
+End educational posts with a few bullet points that recap the key ideas, and a short list of further reading.

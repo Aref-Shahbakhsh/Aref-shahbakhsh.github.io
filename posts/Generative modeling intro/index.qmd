@@ -1,0 +1,21 @@
+---
+title: "What is Generative modeling!"
+date: "2024-08-15"
+author: Aref Shahbakhsh
+categories: [Generative modeling, Toturial]
+citation: true
+draft: true
+search: true
+lightbox: true
+listing: 
+    contents: "../*/index.qmd"
+    max-items: 3
+    type: grid
+    categories: false
+    date-format: full
+    fields: [image, date, title, author, reading-time]  
+---  
+
+Test page for Generative modeling  
+
+
