@@ -18,7 +18,7 @@ listing:
 ::: {.wrap}
 ::: {.page-head .wide}
 <h1>Blog</h1>
-<p class="lede">Tutorials and notes on what I am learning and teaching. My main series covers generative models, from autoregressive models and VAEs to energy-based, score-based, diffusion, and flow-matching models.</p>
+<p class="lede">Toturials and notes on what I am learning and teaching. My main series covers generative models, from autoregressive models and VAEs to energy-based, score-based, diffusion, and flow-matching models.</p>
 :::
 
 ::: {#posts-listing}
