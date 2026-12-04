@@ -8,7 +8,7 @@
 <title>Aref Shahbakhsh</title>
 <link>https://aref-shahbakhsh.github.io/blog.html</link>
 <atom:link href="https://aref-shahbakhsh.github.io/blog.xml" rel="self" type="application/rss+xml"/>
-<description>Tutorials and notes on generative models and machine learning by Aref Shahbakhsh.</description>
+<description>Toturials and notes on generative models and machine learning by Aref Shahbakhsh.</description>
 <image>
 <url>https://aref-shahbakhsh.github.io/_assets/images/Avatar.jpg</url>
 <title>Aref Shahbakhsh</title>
@@ -17,7 +17,7 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Thu, 01 Jan 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Generative modeling introduction</title>
   <link>https://aref-shahbakhsh.github.io/posts/Generative_model_intro/</link>
@@ -37,7 +37,7 @@
   <category>generative models</category>
   <category>toturial</category>
   <guid>https://aref-shahbakhsh.github.io/posts/Generative_model_intro/</guid>
-  <pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>
+  <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
   <media:content url="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/Generative_modeling_intro.png" medium="image" type="image/png" height="81" width="144"/>
 </item>
 </channel>
