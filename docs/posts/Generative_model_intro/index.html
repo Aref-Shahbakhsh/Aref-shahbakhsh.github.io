@@ -122,7 +122,7 @@ window.Quarto = {
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -338,7 +338,25 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#elements-of-generative-modeling" id="toc-elements-of-generative-modeling" class="nav-link" data-scroll-target="#elements-of-generative-modeling">Elements of Generative Modeling</a></li>
+  <li><a href="#different-ways-to-model-px" id="toc-different-ways-to-model-px" class="nav-link" data-scroll-target="#different-ways-to-model-px">Different Ways to Model <span class="math inline">\(P(X)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#autoregressive-models" id="toc-autoregressive-models" class="nav-link" data-scroll-target="#autoregressive-models">Autoregressive Models</a></li>
+  <li><a href="#variational-autoencoders-vaes" id="toc-variational-autoencoders-vaes" class="nav-link" data-scroll-target="#variational-autoencoders-vaes">Variational Autoencoders (VAEs)</a></li>
+  <li><a href="#normalizing-flows" id="toc-normalizing-flows" class="nav-link" data-scroll-target="#normalizing-flows">Normalizing Flows</a></li>
+  <li><a href="#implicit-generative-models" id="toc-implicit-generative-models" class="nav-link" data-scroll-target="#implicit-generative-models">Implicit Generative Models</a></li>
+  </ul></li>
+  <li><a href="#measuring-the-difference-between-distributions" id="toc-measuring-the-difference-between-distributions" class="nav-link" data-scroll-target="#measuring-the-difference-between-distributions">Measuring the Difference Between Distributions</a></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s Next?</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -347,8 +365,8 @@ window.Quarto = {
 <div class="quarto-title">
 <h1 class="title">An Introduction to Generative Modeling</h1>
   <div class="quarto-categories">
-    <div class="quarto-category">generative models</div>
-    <div class="quarto-category">tutorial</div>
+    <div class="quarto-category">Generative models</div>
+    <div class="quarto-category">Toturial</div>
   </div>
   </div>
 
@@ -388,7 +406,7 @@ window.Quarto = {
 <div id="fig-architecture" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="prompt-image.png" class="img-fluid figure-img" style="width:50.0%">
+<img src="prompt-image.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Created by ChatGPT
@@ -458,7 +476,7 @@ P_{\theta}(X)
 <li><span class="math inline">\(\theta^*\)</span> represents the optimal model parameters.</li>
 </ul>
 <p>In a nutshell, our goal is to construct a model that learns a distribution as close as possible to the true data distribution.</p>
-<p>These three ingredients — a target distribution, a generative model, and a learning objective — form the foundation of generative modeling.</p>
+<p>These three ingredients a target distribution, a generative model, and a learning objective form the foundation of generative modeling.</p>
 <p>Interestingly, changing how we parameterize the distribution or how we define the learning objective can lead to entirely different families of generative models.</p>
 </section>
 <section id="different-ways-to-model-px" class="level2">
@@ -466,7 +484,7 @@ P_{\theta}(X)
 <p>As mentioned earlier, one of the main differences between generative models lies in how they represent or parameterize the probability distribution <span class="math inline">\(P(X)\)</span>.</p>
 <p>Let’s look at some of the most important approaches.</p>
 <section id="autoregressive-models" class="level3">
-<h3 data-anchor-id="autoregressive-models">1. Autoregressive Models</h3>
+<h3 data-anchor-id="autoregressive-models">Autoregressive Models</h3>
 <p>The first approach uses the chain rule of probability to decompose a joint distribution into a product of conditional distributions:</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -486,7 +504,7 @@ P(X_N \mid X_1, \ldots, X_{N-1}).
 <p>For example, language models generate text one token at a time, conditioning each new token on the preceding context.</p>
 </section>
 <section id="variational-autoencoders-vaes" class="level3">
-<h3 data-anchor-id="variational-autoencoders-vaes">2. Variational Autoencoders (VAEs)</h3>
+<h3 data-anchor-id="variational-autoencoders-vaes">Variational Autoencoders (VAEs)</h3>
 <p>Another approach introduces a latent variable <span class="math inline">\(Z\)</span>, which represents hidden or compressed information about the observed data <span class="math inline">\(X\)</span>.</p>
 <p>Instead of modeling <span class="math inline">\(P(X)\)</span> directly, we introduce a joint distribution over the observed and latent variables:</p>
 <p><span class="math display">\[
@@ -511,7 +529,7 @@ P_{\theta}(X)
 <p>We will explore this idea in more detail in a dedicated post!</p>
 </section>
 <section id="normalizing-flows" class="level3">
-<h3 data-anchor-id="normalizing-flows">3. Normalizing Flows</h3>
+<h3 data-anchor-id="normalizing-flows">Normalizing Flows</h3>
 <p>A third approach relies on invertible transformations.</p>
 <p>Suppose we start with a random variable <span class="math inline">\(Z\)</span> whose probability distribution is easy to evaluate and sample from. We then transform it through an invertible function:</p>
 <p><span class="math display">\[
@@ -534,7 +552,7 @@ p_Z\left(f_{\theta}^{-1}(x)\right)
 <p>This approach forms the foundation of <strong>Normalizing Flows</strong>.</p>
 </section>
 <section id="implicit-generative-models" class="level3">
-<h3 data-anchor-id="implicit-generative-models">4. Implicit Generative Models</h3>
+<h3 data-anchor-id="implicit-generative-models">Implicit Generative Models</h3>
 <p>So far, we have discussed approaches that allow us to explicitly evaluate the probability density (or likelihood) of the generated data.</p>
 <p>But is explicitly modeling the likelihood always necessary?</p>
 <p>Not necessarily!</p>
@@ -1153,14 +1171,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const script = document.createElement("script");
     script.src = "https://giscus.app/client.js";
     script.async = true;
-    script.dataset.repo = "rispace/rispace.github.io";
-    script.dataset.repoId = "R_kgDOMV8crA";
+    script.dataset.repo = "Aref-Shahbakhsh/Aref-shahbakhsh.github.io";
+    script.dataset.repoId = "R_kgDOVw71bg";
     script.dataset.category = "Announcements";
-    script.dataset.categoryId = "DIC_kwDOMV8crM4CjbQW";
+    script.dataset.categoryId = "DIC_kwDOVw71bs4DMsX8";
     script.dataset.mapping = "pathname";
     script.dataset.reactionsEnabled = "1";
     script.dataset.emitMetadata = "0";
-    script.dataset.inputPosition = "top";
+    script.dataset.inputPosition = "bottom";
     script.dataset.theme = getTheme();
     script.dataset.lang = "en";
     script.crossOrigin = "anonymous";

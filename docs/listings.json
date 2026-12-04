@@ -46,7 +46,8 @@
   {
     "listing": "/blog.html",
     "items": [
-      "/posts/Generative_model_intro/index.html"
+      "/posts/Generative_model_intro/index.html",
+      "/posts/webtemplate/index.html"
     ]
   },
   {
@@ -112,7 +113,8 @@
   {
     "listing": "/index.html",
     "items": [
-      "/posts/Generative_model_intro/index.html"
+      "/posts/Generative_model_intro/index.html",
+      "/posts/webtemplate/index.html"
     ]
   },
   {

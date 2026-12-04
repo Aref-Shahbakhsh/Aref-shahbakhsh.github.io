@@ -3,13 +3,13 @@
 # site-wide share script whenever comments are on.
 comments:
   giscus:
-    repo: rispace/rispace.github.io
-    repo-id: R_kgDOMV8crA
+    repo: Aref-Shahbakhsh/Aref-shahbakhsh.github.io
+    repo-id: R_kgDOVw71bg
     category: Announcements
-    category-id: DIC_kwDOMV8crM4CjbQW
+    category-id: DIC_kwDOVw71bs4DMsX8
     mapping: pathname
     reactions-enabled: true
-    input-position: top
+    input-position: bottom
     loading: lazy
     language: en
     theme:
