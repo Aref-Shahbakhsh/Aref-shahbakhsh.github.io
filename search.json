@@ -147,6 +147,20 @@
     "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\nNo matching items\n Back to top"
   },
   {
+    "objectID": "posts/Generative_model_intro/index.html",
+    "href": "posts/Generative_model_intro/index.html",
+    "title": "Generative modeling introduction",
+    "section": "",
+    "text": "Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:\n“Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus.”\nAnd just like that, you get an image like the one below!\n\n\n\n\n\n\nFigure 1: Created by ChatGPT"
+  },
+  {
+    "objectID": "posts/Generative_model_intro/index.html#introduction",
+    "href": "posts/Generative_model_intro/index.html#introduction",
+    "title": "Generative modeling introduction",
+    "section": "",
+    "text": "Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:\n“Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus.”\nAnd just like that, you get an image like the one below!\n\n\n\n\n\n\nFigure 1: Created by ChatGPT"
+  },
+  {
     "objectID": "portfolio/dsp/medicalcost/index.html",
     "href": "portfolio/dsp/medicalcost/index.html",
     "title": "Insurance Cost Forecast by using Linear Regression",

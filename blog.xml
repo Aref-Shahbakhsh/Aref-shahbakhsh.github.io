@@ -28,7 +28,20 @@
 
 
 <section id="introduction" class="level2">
-
+<h2 data-anchor-id="introduction">Introduction</h2>
+<p>Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:</p>
+<p>“Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus.”</p>
+<p>And just like that, you get an image like the one below!</p>
+<div id="fig-architecture" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/prompt-image.png" class="img-fluid figure-img" style="width:50.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Created by ChatGPT
+</figcaption>
+</figure>
+</div>
 
 
 </section>
