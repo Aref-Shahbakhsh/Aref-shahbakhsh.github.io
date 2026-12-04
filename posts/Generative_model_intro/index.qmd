@@ -7,8 +7,8 @@
 #    on the Blog page and the Home page automatically.
 # ==================================================================================
 title: "Generative modeling introduction"
-description: "In this post you will get fimilar with basics of Generative modeling hope you find it enjoyable!"
-date: 2026-01-01
+description: "In this post you will get familiar with the elements and concepts of generative modeling."
+date: 2026-12-04
 # date-modified: 2026-02-01   # optional: shows when you last updated the post
 categories: [generative models, toturial]
 image: Generative_modeling_intro.png        # optional thumbnail shown in the blog list
