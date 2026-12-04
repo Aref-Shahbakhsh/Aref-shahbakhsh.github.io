@@ -79,7 +79,7 @@ You can refer to it with @fig-gaussian. Useful cell options (put them at the top
 Put `figure.png` next to this file, then:
 
 ```markdown
-![Caption of the figure](figure.png){#fig-architecture width=80%}
+![Caption of the figure](figure.png){#fig-architecture width=50%}
 ```
 
 and refer to it with `@fig-architecture`.

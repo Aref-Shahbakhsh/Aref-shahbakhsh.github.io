@@ -17,5 +17,15 @@ image: Generative_modeling_intro.png        # optional thumbnail shown in the bl
 ---
 
 ## Introduction
+Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:
+
+"Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus."
+
+And just like that, you get an image like the one below!
+
+![Created by ChatGPT](prompt-image.png){#fig-architecture width=50%}
+
+
+
 
 

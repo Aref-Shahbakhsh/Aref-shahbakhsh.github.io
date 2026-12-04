@@ -961,9 +961,9 @@
   {
     "objectID": "posts/Generative_model_intro/index.html",
     "href": "posts/Generative_model_intro/index.html",
-    "title": "My Post Title",
+    "title": "Generative modeling introduction",
     "section": "",
-    "text": "Normal text, bold, italic, inline code, and a link. Use ## for sections and ### for sub-sections; the table of contents on the right is built from them.\n\nBullet lists\nWork as usual\n\n\nNumbered lists\nToo\n\nA footnote goes here.1"
+    "text": "Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:\n“Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus.”\nAnd just like that, you get an image like the one below!\n\n\n\n\n\n\nFigure 1: Created by ChatGPT"
   },
   {
     "objectID": "posts/Generative_model_intro/index.html#text-and-structure",
@@ -1034,5 +1034,12 @@
     "title": "My Post Title",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nFootnotes appear at the bottom of the page.↩︎"
+  },
+  {
+    "objectID": "posts/Generative_model_intro/index.html#introduction",
+    "href": "posts/Generative_model_intro/index.html#introduction",
+    "title": "Generative modeling introduction",
+    "section": "",
+    "text": "Have you ever wondered how models like ChatGPT can generate such fascinating images from a simple text prompt? For example, imagine giving it an instruction like:\n“Hey buddy, create an ice-cream-like man whose opponent is a cup of coffee, playing chess in the sky while sitting on a cat-shaped bus.”\nAnd just like that, you get an image like the one below!\n\n\n\n\n\n\nFigure 1: Created by ChatGPT"
   }
 ]
