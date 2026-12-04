@@ -3,7 +3,7 @@
 title: "An Introduction to Generative Modeling"
 description: "An introduction to the fundamental concepts, mathematical foundations, and different approaches to generative modeling."
 date: 2026-12-04
-categories: [generative models, tutorial]
+categories: [Generative models, Toturial]
 image: Generative_modeling_intro.png
 ---
 
@@ -17,7 +17,7 @@ For example, imagine giving a model an instruction like:
 
 And just like that, you get an image like the one below!
 
-![Created by ChatGPT](prompt-image.png){#fig-architecture width=50%}
+![Created by ChatGPT](prompt-image.png){#fig-architecture width=100%}
 
 It seems like magic, right? :) However, there is some beautiful mathematics behind what you have just witnessed!
 
