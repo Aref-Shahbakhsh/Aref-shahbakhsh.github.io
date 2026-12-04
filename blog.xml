@@ -38,7 +38,7 @@
 <div id="fig-architecture" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/prompt-image.png" class="img-fluid figure-img" style="width:50.0%">
+<img src="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/prompt-image.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Created by ChatGPT
@@ -185,8 +185,8 @@ Figure&nbsp;1: Created by ChatGPT
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
-  <category>generative models</category>
-  <category>tutorial</category>
+  <category>Generative models</category>
+  <category>Toturial</category>
   <guid>https://aref-shahbakhsh.github.io/posts/Generative_model_intro/</guid>
   <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
   <media:content url="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/Generative_modeling_intro.png" medium="image" type="image/png" height="81" width="144"/>
