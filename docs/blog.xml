@@ -25,7 +25,7 @@
 
 
 
-<section id="text-and-structure" class="level2">
+<section id="introduction" class="level2">
 
 
 
@@ -33,9 +33,10 @@
 
 <a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
   <category>generative models</category>
-  <category>tutorial</category>
+  <category>toturial</category>
   <guid>https://aref-shahbakhsh.github.io/posts/Generative_model_intro/</guid>
   <pubDate>Wed, 31 Dec 2025 20:30:00 GMT</pubDate>
+  <media:content url="https://aref-shahbakhsh.github.io/posts/Generative_model_intro/Generative_modeling_intro.png" medium="image" type="image/png" height="81" width="144"/>
 </item>
 </channel>
 </rss>
